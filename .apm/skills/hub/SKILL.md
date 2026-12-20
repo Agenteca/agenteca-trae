@@ -13,7 +13,7 @@ Always answer in the user's language.
 ## Two parts
 
 - **Search and read** through the `agenteca` MCP server, hosted at `https://agenteca.org/mcp`. It only reads: `catalog_search`, `package_info`, `catalog_uses`.
-- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.4.0 <command>` (or `ahub <command>` if the user installed it). TRAE asks the user before running each command, unless they allowed it.
+- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.4.2 <command>` (or `ahub <command>` if the user installed it). TRAE asks the user before running each command, unless they allowed it.
 
 ## Subcommands
 
@@ -25,8 +25,8 @@ Always answer in the user's language.
 | `/hub install <package>` | plan, then apply, with `add` (below) |
 | `/hub update [package]` | plan, then apply, with `update` (no package: every package) |
 | `/hub remove <package>` | plan, then apply, with `remove` |
-| `/hub list` | `npx -y @agenteca/cli@0.4.0 list` |
-| `/hub outdated` | `npx -y @agenteca/cli@0.4.0 outdated` |
+| `/hub list` | `npx -y @agenteca/cli@0.4.2 list` |
+| `/hub outdated` | `npx -y @agenteca/cli@0.4.2 outdated` |
 
 With `/hub help`, explain these subcommands in a few lines.
 
@@ -50,7 +50,7 @@ An agent package is text that a model will execute, sometimes with hooks and MCP
 
 For `add`, `update` and `remove`, always in this order:
 
-1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.4.0 add pdf@agenteca --tool trae --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
+1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.4.2 add pdf@agenteca --tool trae --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
 2. **Show the plan to the user**, in full: files written or removed, configuration files changed, every hook and every MCP server with its exact command (`executables`), the warnings (`diagnostics`: what TRAE cannot receive is listed there), and the security scan result.
 3. Wait for explicit agreement. Then run the same command with `--yes --expect-plan <planHash>` instead of `--dry-run --json`, so that exactly that plan is applied.
 
@@ -71,4 +71,4 @@ Never apply a plan on your own initiative. Agreement to one plan is not agreemen
 
 ## If the MCP server cannot be reached
 
-Search and read with the command line instead: `npx -y @agenteca/cli@0.4.0 search <words>` and `npx -y @agenteca/cli@0.4.0 info <package>`.
+Search and read with the command line instead: `npx -y @agenteca/cli@0.4.2 search <words>` and `npx -y @agenteca/cli@0.4.2 info <package>`.
