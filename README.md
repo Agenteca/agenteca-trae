@@ -55,7 +55,7 @@ The hosted MCP server receives your searches and the names of the packages you r
 
 ## Status
 
-Version 0.1.1. Checked: `scripts/validate.mjs` passes, and `ahub` 0.4.2 installs this package for TRAE (skill, command and project MCP server) and removes it cleanly. Not checked: TRAE was not installed on the development machine, so calling the skill has not been tried in the tool.
+Version 0.1.2. Checked: `scripts/validate.mjs` passes, and `ahub` 0.4.2 installs this package for TRAE (skill, command and project MCP server) and removes it cleanly. Not checked: TRAE was not installed on the development machine, so calling the skill has not been tried in the tool.
 
 ## License
 

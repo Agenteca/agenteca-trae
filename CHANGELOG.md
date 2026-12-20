@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
+### Added
+
+- `SECURITY.md`: how to report a vulnerability privately.
+
 ## [0.1.1] - 2026-12-20
 
 ### Changed
