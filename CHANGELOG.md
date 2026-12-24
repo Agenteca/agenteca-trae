@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-24
+
+### Fixed
+
+- The plan shown before an installation names the tools that receive the package, not every tool of the project (`@agenteca/cli` 0.8.2).
+- The skill reads the warnings of `ahub` where they are, in `warnings`: it was told to look for them in a field that does not exist.
+
 ## [0.1.3] - 2026-12-24
 
 ### Added
