@@ -1,5 +1,5 @@
 name: agenteca
-version: 0.1.4
+version: 0.1.5
 description: Search, inspect, install and update AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog, in TRAE. Every change is shown as a plan before anything is written.
 license: Apache-2.0
 targets: [trae]
