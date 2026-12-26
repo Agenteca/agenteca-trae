@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-26
+
+### Added
+
+- `/hub install <name>@<server>` takes a package from the private catalog of a server you added to `ahub`, once signed in to it from a terminal: `ahub login --registry <server>` (`@agenteca/cli` 0.10.1).
+
+### Fixed
+
+- Packages kept in a private repository install with the sign-ins that git has already saved on the computer. When there is none, the message says what to do.
+- Repositories in a GitLab subgroup, in Azure DevOps or on a Bitbucket server of a company were not found.
+
 ## [0.1.9] - 2026-12-26
 
 ### Changed
