@@ -13,7 +13,7 @@ Always answer in the user's language.
 ## Two parts
 
 - **Search and read** through the `agenteca` MCP server, hosted at `https://agenteca.org/mcp`. It only reads: `catalog_search`, `package_info`, `catalog_uses`, `catalog_packs`.
-- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.8.3 <command>` (or `ahub <command>` if the user installed it). TRAE asks the user before running each command, unless they allowed it.
+- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.8.4 <command>` (or `ahub <command>` if the user installed it). TRAE asks the user before running each command, unless they allowed it.
 
 ## Subcommands
 
@@ -27,8 +27,8 @@ Always answer in the user's language.
 | `/hub install pack:<name>` | the same, for every package of a pack: `add pack:<name>` |
 | `/hub update [package]` | plan, then apply, with `update` (no package: every package) |
 | `/hub remove <package>` | plan, then apply, with `remove` |
-| `/hub list` | `npx -y @agenteca/cli@0.8.3 list` |
-| `/hub outdated` | `npx -y @agenteca/cli@0.8.3 outdated` |
+| `/hub list` | `npx -y @agenteca/cli@0.8.4 list` |
+| `/hub outdated` | `npx -y @agenteca/cli@0.8.4 outdated` |
 
 With `/hub help`, explain these subcommands in a few lines.
 
@@ -48,7 +48,7 @@ Add `--tool trae` to `add`, so that the package is written where TRAE reads it. 
 
 `--tool` is the complete list of the tools that get the package: ahub removes it from the others. So:
 
-- If the plan of an `add` has `removals`, the package may already be installed for other tools. Look at its `targets` in `npx -y @agenteca/cli@0.8.3 list --json` (with `-g` if you use it), add them to `--tool`, and make the plan again.
+- If the plan of an `add` has `removals`, the package may already be installed for other tools. Look at its `targets` in `npx -y @agenteca/cli@0.8.4 list --json` (with `-g` if you use it), add them to `--tool`, and make the plan again.
 - Do not add `--tool` to `update` or `remove`. `update` keeps the tools of each package; `remove` takes the package out of every tool.
 
 ## The one hard rule: plan first, consent second
@@ -57,7 +57,7 @@ An agent package is text that a model will execute, sometimes with hooks and MCP
 
 For `add`, `update` and `remove`, always in this order:
 
-1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.8.3 add pdf@agenteca --tool trae --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
+1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.8.4 add pdf@agenteca --tool trae --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
 2. **Show the plan to the user**, in full: the tools that receive the package (`appliesTo`; `targets` lists every tool of the project), files written or removed, configuration files changed, every hook and every MCP server with its exact command (`executables`), the warnings (`warnings`, next to `data`: what TRAE cannot receive is listed there), and the security scan result.
 3. Wait for explicit agreement. Then run the same command with `--yes --expect-plan <planHash>` instead of `--dry-run --json`, so that exactly that plan is applied.
 
@@ -78,4 +78,4 @@ Never apply a plan on your own initiative. Agreement to one plan is not agreemen
 
 ## If the MCP server cannot be reached
 
-Search and read with the command line instead: `npx -y @agenteca/cli@0.8.3 search <words>` and `npx -y @agenteca/cli@0.8.3 info <package>`.
+Search and read with the command line instead: `npx -y @agenteca/cli@0.8.4 search <words>` and `npx -y @agenteca/cli@0.8.4 info <package>`.
