@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-26
+
+### Fixed
+
+- In a project received from someone else, the plan lists the programs and online services that are not on this computer yet; it said they were already installed (`@agenteca/cli` 0.8.6).
+
 ## [0.1.7] - 2026-12-26
 
 ### Fixed
