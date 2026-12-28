@@ -15,7 +15,7 @@ TRAE does not take third-party plugins: this repository is a package, installed 
 1. The skill and the command, for every project:
 
    ```bash
-   npx -y @agenteca/cli@0.10.2 add Agenteca/agenteca-trae -g --tool trae
+   npx -y @agenteca/cli@0.11.0 add Agenteca/agenteca-trae -g --tool trae
    ```
 
    `ahub` shows the plan first: the skill in `~/.trae/skills/hub/` and the command in `~/.trae/commands/hub.md`. `ahub remove agenteca-trae -g` takes them back out.
@@ -39,11 +39,14 @@ TRAE does not take third-party plugins: this repository is a package, installed 
 /hub info code-review@agenteca
 /hub install code-review@agenteca
 /hub update
+/hub login
 ```
+
+`/hub login` signs you in to the private space of your company, whose extensions are then found and installed like the others.
 
 Without the `/hub` command, ask in your own words, for example "find a code review agent in the Agenteca catalog".
 
-The assistant shows the plan (files, configuration changes, every hook and MCP server with its command, the security scan) and installs only after you agree. The skill installs with `npx -y @agenteca/cli@0.10.2 …` (with `--tool trae` to install). What TRAE cannot receive (agents, which TRAE creates only in its interface) is listed as a warning, never guessed.
+The assistant shows the plan (files, configuration changes, every hook and MCP server with its command, the security scan) and installs only after you agree. The skill installs with `npx -y @agenteca/cli@0.11.0 …` (with `--tool trae` to install). What TRAE cannot receive (agents, which TRAE creates only in its interface) is listed as a warning, never guessed.
 
 ## Requirements
 
@@ -53,9 +56,11 @@ To install packages: Node.js 20 or later (`ahub` runs with `npx`).
 
 The hosted MCP server receives your searches and the names of the packages you read. `ahub` counts installs anonymously: see [agenteca.org/privacy](https://agenteca.org/privacy), and turn it off with `ahub config set install-count off`.
 
+If you sign in for the private space of your company (`/hub login`, with a code that you enter on GitHub yourself), `ahub` keeps that sign-in on your computer and sends it only to that server, which records who read or installed which extension of the space.
+
 ## Status
 
-Version 0.1.11. Checked: `scripts/validate.mjs` passes, and `ahub` 0.10.2 installs this package for TRAE (skill, command and project MCP server) and removes it cleanly. Not checked: TRAE was not installed on the development machine, so calling the skill has not been tried in the tool.
+Version 0.1.12. Checked: `scripts/validate.mjs` passes, and `ahub` 0.11.0 installs this package for TRAE (skill, command and project MCP server) and removes it cleanly. Not checked: TRAE was not installed on the development machine, so calling the skill has not been tried in the tool.
 
 ## License
 
