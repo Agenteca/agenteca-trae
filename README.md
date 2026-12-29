@@ -56,7 +56,7 @@ To install packages: Node.js 20 or later (`ahub` runs with `npx`).
 
 The hosted MCP server receives your searches and the names of the packages you read. `ahub` counts installs anonymously: see [agenteca.org/privacy](https://agenteca.org/privacy), and turn it off with `ahub config set install-count off`.
 
-If you sign in for the private space of your company (`/hub login`, with a code that you enter yourself on GitHub, or on the site of your company), `ahub` keeps that sign-in on your computer and sends it only to that server, which records who read or installed which extension of the space.
+If you sign in for the private space of your company (`/hub login`, with a code that you enter yourself on GitHub, on agenteca.org for the Google or Microsoft account of your company, or on the site of your company), `ahub` keeps that sign-in on your computer and sends it only to that server, which records who read or installed which extension of the space.
 
 ## Status
 
