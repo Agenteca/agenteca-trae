@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.14] - 2026-12-29
+
+### Added
+
+- Private spaces also open with the Google or Microsoft account that a company gives: the skill offers it when agenteca.org does (`ahub` 0.13.0).
+
 ## [0.1.13] - 2026-12-28
 
 ### Added
