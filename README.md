@@ -15,7 +15,7 @@ TRAE does not take third-party plugins: this repository is a package, installed 
 1. The skill and the command, for every project:
 
    ```bash
-   npx -y @agenteca/cli@0.14.0 add Agenteca/agenteca-trae -g --tool trae
+   npx -y @agenteca/cli@0.14.1 add Agenteca/agenteca-trae -g --tool trae
    ```
 
    `ahub` shows the plan first: the skill in `~/.trae/skills/hub/` and the command in `~/.trae/commands/hub.md`. `ahub remove agenteca-trae -g` takes them back out.
@@ -46,11 +46,11 @@ TRAE does not take third-party plugins: this repository is a package, installed 
 
 Without the `/hub` command, ask in your own words, for example "find a code review agent in the Agenteca catalog".
 
-The assistant shows the plan (files, configuration changes, every hook and MCP server with its command, the security scan) and installs only after you agree. The skill installs with `npx -y @agenteca/cli@0.14.0 …` (with `--tool trae` to install). What TRAE cannot receive (agents, which TRAE creates only in its interface) is listed as a warning, never guessed.
+The assistant shows the plan (files, configuration changes, every hook and MCP server with its command, the security scan) and installs only after you agree. The skill installs with `npx -y @agenteca/cli@0.14.1 …` (with `--tool trae` to install). What TRAE cannot receive (agents, which TRAE creates only in its interface) is listed as a warning, never guessed.
 
 ## Requirements
 
-To install packages: Node.js 20 or later (`ahub` runs with `npx`).
+To install packages: Node.js 22 or later and [Git](https://git-scm.com/downloads) (`ahub` runs with `npx`).
 
 ## Privacy
 
@@ -60,7 +60,7 @@ If you sign in for the private space of your company (`/hub login`, with a code 
 
 ## Status
 
-Version 0.1.15. Checked: `scripts/validate.mjs` passes, and `ahub` 0.14.0 installs this package for TRAE (skill, command and project MCP server) and removes it cleanly. Not checked: TRAE was not installed on the development machine, so calling the skill has not been tried in the tool.
+Version 0.1.16. Checked: `scripts/validate.mjs` passes, and `ahub` 0.14.1 installs this package for TRAE (skill, command and project MCP server) and removes it cleanly. Not checked: TRAE was not installed on the development machine, so calling the skill has not been tried in the tool.
 
 ## License
 
