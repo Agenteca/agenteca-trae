@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.18] - 2026-12-31
+
+### Security
+
+- Runs `ahub` 0.15.1: a hook of an extension is never installed without its arguments (`bash` alone runs what the assistant sends it). The next update of a project takes such hooks out.
+
 ## [0.1.17] - 2026-12-31
 
 ### Changed
