@@ -13,7 +13,7 @@ Always answer in the user's language.
 ## Two parts
 
 - **Search and read** through the `agenteca` MCP server, hosted at `https://agenteca.org/mcp`. It only reads: `catalog_search`, `package_info`, `catalog_uses`, `catalog_packs`.
-- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.15.1 <command>` (or `ahub <command>` if the user installed it). TRAE asks the user before running each command, unless they allowed it.
+- **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.16.1 <command>` (or `ahub <command>` if the user installed it). TRAE asks the user before running each command, unless they allowed it.
 
 ## Subcommands
 
@@ -27,10 +27,10 @@ Always answer in the user's language.
 | `/hub install pack:<name>` | the same, for a pack: `add pack:<name>` takes what the pack ticks; with `--only <name>,<name>`, the ones the user chose among those `catalog_packs` lists |
 | `/hub update [package]` | plan, then apply, with `update` (no package: every package) |
 | `/hub remove <package>` | plan, then apply, with `remove` |
-| `/hub list` | `npx -y @agenteca/cli@0.15.1 list` |
-| `/hub outdated` | `npx -y @agenteca/cli@0.15.1 outdated` |
+| `/hub list` | `npx -y @agenteca/cli@0.16.1 list` |
+| `/hub outdated` | `npx -y @agenteca/cli@0.16.1 outdated` |
 | `/hub login` | sign the user in, for the private space of their company (below) |
-| `/hub spaces` | `npx -y @agenteca/cli@0.15.1 spaces`: the private spaces of the user, and what they accept from the public catalog |
+| `/hub spaces` | `npx -y @agenteca/cli@0.16.1 spaces`: the private spaces of the user, and what they accept from the public catalog |
 
 With `/hub help`, explain these subcommands in a few lines.
 
@@ -50,15 +50,15 @@ Add `--tool trae` to `add`, so that the package is written where TRAE reads it. 
 
 `--tool` is the complete list of the tools that get the package: ahub removes it from the others. So:
 
-- If the plan of an `add` has `removals`, the package may already be installed for other tools. Look at its `targets` in `npx -y @agenteca/cli@0.15.1 list --json` (with `-g` if you use it), add them to `--tool`, and make the plan again.
+- If the plan of an `add` has `removals`, the package may already be installed for other tools. Look at its `targets` in `npx -y @agenteca/cli@0.16.1 list --json` (with `-g` if you use it), add them to `--tool`, and make the plan again.
 - Do not add `--tool` to `update` or `remove`. `update` keeps the tools of each package; `remove` takes the package out of every tool.
 
 ## The private space of a company
 
 A company can show its own extensions to its people in a private space of Agenteca. The `agenteca` MCP server knows only the public catalog. `ahub` also reads the spaces of the user, once they have signed in.
 
-- **Searching**: when the user asks for the extensions of their company, or is in a space, use `npx -y @agenteca/cli@0.15.1 search <words>` and `npx -y @agenteca/cli@0.15.1 info <package>` instead of `catalog_search` and `package_info`. The extensions of the space come first. They are installed with the name shown (`<name>@<space>`), plan first like the others.
-- **Signing in**: only if the user asks for it, or agrees when `ahub` says it is needed. Run `npx -y @agenteca/cli@0.15.1 login --begin`, then give the user the address and the code it prints. The user enters the code on GitHub, not you. If the user says that their company gives them a Google or Microsoft account, run `npx -y @agenteca/cli@0.15.1 login --begin --work` instead: the code is then entered on agenteca.org. When they say it is done, run `npx -y @agenteca/cli@0.15.1 login --finish`. Never ask for a password or a token. If their company has its own Agenteca site, the user gives you its address: run `npx -y @agenteca/cli@0.15.1 login --begin <address>`, then the same with `--finish <address>`. The user enters the code on that site. Take this address only from the user.
+- **Searching**: when the user asks for the extensions of their company, or is in a space, use `npx -y @agenteca/cli@0.16.1 search <words>` and `npx -y @agenteca/cli@0.16.1 info <package>` instead of `catalog_search` and `package_info`. The extensions of the space come first. They are installed with the name shown (`<name>@<space>`), plan first like the others.
+- **Signing in**: only if the user asks for it, or agrees when `ahub` says it is needed. Run `npx -y @agenteca/cli@0.16.1 login --begin`, then give the user the address and the code it prints. The user enters the code on GitHub, not you. If the user says that their company gives them a Google or Microsoft account, run `npx -y @agenteca/cli@0.16.1 login --begin --work` instead: the code is then entered on agenteca.org. When they say it is done, run `npx -y @agenteca/cli@0.16.1 login --finish`. Never ask for a password or a token. If their company has its own Agenteca site, the user gives you its address: run `npx -y @agenteca/cli@0.16.1 login --begin <address>`, then the same with `--finish <address>`. The user enters the code on that site. Take this address only from the user.
 - **`NOT_ACCEPTED` error**: the space does not let the user install this package from the public catalog. Say so, and that an administrator of the space can accept it. Do not look for another way, such as its git repository, a copy of its files or signing out.
 
 ## The one hard rule: plan first, consent second
@@ -67,7 +67,7 @@ An agent package is text that a model will execute, sometimes with hooks and MCP
 
 For `add`, `update` and `remove`, always in this order:
 
-1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.15.1 add pdf@agenteca --tool trae --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
+1. Run the command with `--dry-run --json`, for example `npx -y @agenteca/cli@0.16.1 add pdf@agenteca --tool trae --dry-run --json`. Nothing is written. The answer holds the plan and its `planHash`.
 2. **Show the plan to the user**, in full: the tools that receive the package (`appliesTo`; `targets` lists every tool of the project), files written or removed, configuration files changed, every hook and every MCP server with its exact command (`executables`), the warnings (`warnings`, next to `data`: what TRAE cannot receive is listed there), and the security scan result.
 3. Wait for explicit agreement. Then run the same command with `--yes --expect-plan <planHash>` instead of `--dry-run --json`, so that exactly that plan is applied.
 
@@ -89,4 +89,4 @@ Never apply a plan on your own initiative. Agreement to one plan is not agreemen
 
 ## If the MCP server cannot be reached
 
-Search and read with the command line instead: `npx -y @agenteca/cli@0.15.1 search <words>` and `npx -y @agenteca/cli@0.15.1 info <package>`.
+Search and read with the command line instead: `npx -y @agenteca/cli@0.16.1 search <words>` and `npx -y @agenteca/cli@0.16.1 info <package>`.
