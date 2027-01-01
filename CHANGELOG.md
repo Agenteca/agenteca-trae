@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.25] - 2027-01-01
+
+### Fixed
+
+- With `ahub` 0.19.3: when the catalog is down or overloaded, it is said so within 15 seconds, no longer as a search without result.
+
 ## [0.1.24] - 2027-01-01
 
 ### Fixed
